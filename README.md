@@ -206,3 +206,7 @@ data/students.json   Class list (roll number + name)
 docs/screenshots/    Images used in this README
 EXERCISES.md         Lab worksheet
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Irfan Farooq

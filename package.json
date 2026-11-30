@@ -24,5 +24,6 @@
     "cloud-computing",
     "crud",
     "aggregation"
-  ]
+  ],
+  "license": "MIT"
 }
