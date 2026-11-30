@@ -5,6 +5,7 @@ import * as embed from './tabs/embed.js';
 import * as aggregate from './tabs/aggregate.js';
 import * as indexes from './tabs/indexes.js';
 import * as replica from './tabs/replica.js';
+import * as sharding from './tabs/sharding.js';
 
 // Each tab maps to a section of the lecture notes.
 const TABS = [
@@ -14,6 +15,7 @@ const TABS = [
   { id: 'aggregate', label: 'Aggregation Pipeline', mod: aggregate },
   { id: 'indexes', label: 'Indexes & explain()', mod: indexes },
   { id: 'replica', label: 'Replica Set & Failover', mod: replica },
+  { id: 'sharding', label: 'Sharding', mod: sharding },
 ];
 
 const nav = document.getElementById('tabs');

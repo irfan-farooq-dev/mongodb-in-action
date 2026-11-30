@@ -30,7 +30,18 @@ Then open **http://localhost:3000**.
 | 5 · Indexes & explain() | extra | 100,000 generated students · COLLSCAN vs IXSCAN · compound indexes (ESR rule) · covered queries · visual `explain()` |
 | 6 · Replica Set & Failover | §6, §8 | A **real 3-node replica set**: crash the primary and watch the election (~11 s), step down, restart nodes, pause replication to get **stale reads**, compare `w: 1` / `w: "majority"` / `w: 3` write concerns and every read preference, live oplog and event timeline |
 
-Sharding (§7) will be added next.
+| 7 · Sharding | §7 | Pick a shard key (ranged, hashed, timestamp, low-cardinality), insert new admissions through **mongos** and watch chunks split, the balancer migrate them and **write hotspots** appear. Route queries and see **targeted vs scatter-gather** on a live diagram. Routing table (`config.chunks`) and event log. |
+
+### Sharding experiments (tab 7)
+
+1. **The hotspot:** shard on `{ roll_no: 1 }` and add new admissions: every batch lands on one shard (🔥), even after the balancer evens out the stored data.
+2. **Hashing fixes it:** `{ roll_no: "hashed" }` spreads each batch over all shards.
+3. **The lecture's timestamp example:** `{ enrolled_at: 1 }` vs `{ enrolled_at: "hashed" }`.
+4. **Low cardinality:** `{ city: 1 }` creates **jumbo chunks** that cannot be split or moved.
+5. **Targeted vs scatter-gather:** compare "find one roll number", "all students from Lahore" and a roll-number range under each key.
+6. **The balancer:** switch it off, add 50 admissions, then run it and read the migrations.
+
+**What is simulated here:** a sharded cluster needs the `mongos` router binary, which is not part of the test MongoDB download. So the router, the config servers and the balancer logic run inside this app. The rest is real: each shard is its own MongoDB database (`sim_shard_0`, `sim_shard_1`, …), documents are really inserted into and moved between them, hashed keys use MongoDB's own `$toHashedIndexKey`, and every query really runs only on the shards shown. To keep things visible, a chunk splits after a few documents instead of 128 MB, and the balancer compares chunk counts.
 
 ### Replica set experiments (tab 6)
 
@@ -103,6 +114,8 @@ src/bsonInspect.js   Labels every byte of a BSON document
 src/routes.js        REST API used by the page
 src/replset.js       Starts and controls the 3-node replica set (tab 6)
 src/rsRoutes.js      REST API for the replica set tab
+src/sharding.js      Sharding simulator: chunks, splits, balancer, query routing (tab 7)
+src/shardRoutes.js   REST API for the sharding tab
 public/              The web page (plain HTML, CSS, JavaScript; no build step)
 data/students.json   Class list (roll number + name)
 ```
