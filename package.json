@@ -1,0 +1,28 @@
+{
+  "name": "mongodb-in-action",
+  "version": "1.0.0",
+  "description": "Interactive, visual MongoDB playground for Cloud Computing Lecture 23: document model, CRUD, schema design, aggregation, indexes, replica sets and sharding.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^7.9.1",
+    "mongodb-memory-server": "^11.4.0"
+  },
+  "keywords": [
+    "mongodb",
+    "nosql",
+    "education",
+    "cloud-computing",
+    "crud",
+    "aggregation"
+  ]
+}

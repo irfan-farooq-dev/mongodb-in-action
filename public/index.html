@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MongoDB in Action</title>
+  <meta name="description" content="Interactive MongoDB playground for Cloud Computing Lecture 23">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2300a35c' d='M16.6 2c-.3 1.6-1 2.4-2 3.4C11.5 8.5 9 12 9 17c0 5 3 8.5 6.4 10.2.3.1.5.3.6 1.8h1c.1-1.5.3-1.7.6-1.8C21 25.5 23 22 23 17c0-5-2.5-8.5-5.6-11.6-.4-.4-.7-1.9-.8-3.4z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <div class="brand">
+        <svg class="leaf" viewBox="0 0 32 32" aria-hidden="true"><path fill="#00a35c" d="M16.6 2c-.3 1.6-1 2.4-2 3.4C11.5 8.5 9 12 9 17c0 5 3 8.5 6.4 10.2.3.1.5.3.6 1.8h1c.1-1.5.3-1.7.6-1.8C21 25.5 23 22 23 17c0-5-2.5-8.5-5.6-11.6-.4-.4-.7-1.9-.8-3.4z"/></svg>
+        <h1>MongoDB in Action <small>Cloud Computing · Lecture 23 · BSIT F23</small></h1>
+      </div>
+      <div class="spacer"></div>
+      <span id="status" class="status-pill"><span class="dot"></span><span class="txt">Connecting…</span></span>
+      <button id="resetBtn" class="btn sm" title="Drop every collection and load the original class data again">↺ Reset data</button>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Topics"></nav>
+  </header>
+
+  <main id="main"></main>
+
+  <footer>Every query on this page runs against a real MongoDB server. Nothing is faked.</footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Document">
+    <div class="row"><h3 id="drawerTitle" style="flex:1">Document</h3><button class="btn sm ghost" id="drawerClose">✕ Close</button></div>
+    <pre class="code" id="drawerBody"></pre>
+  </aside>
+  <div id="toast"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
