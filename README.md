@@ -28,8 +28,19 @@ Then open **http://localhost:3000**.
 | 3 · Embedding vs Referencing | §4 | Read a profile 3 ways (embedded, 3 queries, `$lookup`) and compare round trips · rename a course to see the cost of duplication · grow an IoT document until MongoDB hits the **16 MB limit**, then fix it with referencing |
 | 4 · Aggregation Pipeline | §5 | Build pipelines stage by stage (`$match`, `$group`, `$unwind`, `$project`, `$sort`, `$lookup`, `$bucket`…) and see how many documents come out of each stage |
 | 5 · Indexes & explain() | extra | 100,000 generated students · COLLSCAN vs IXSCAN · compound indexes (ESR rule) · covered queries · visual `explain()` |
+| 6 · Replica Set & Failover | §6, §8 | A **real 3-node replica set**: crash the primary and watch the election (~11 s), step down, restart nodes, pause replication to get **stale reads**, compare `w: 1` / `w: "majority"` / `w: 3` write concerns and every read preference, live oplog and event timeline |
 
-Replica sets (§6), sharding (§7) and tunable consistency (§8) will be added next.
+Sharding (§7) will be added next.
+
+### Replica set experiments (tab 6)
+
+Press **Start replica set** first (takes ~10–15 s, uses ~300 MB RAM). Then try:
+
+1. **Automatic failover:** 💥 Crash the PRIMARY. Nothing happens for ~10 s (heartbeats every 2 s, election timeout 10 s), then a secondary is elected. ▶ Start the old node: it rejoins as SECONDARY.
+2. **Planned maintenance:** ⤵ Step down the primary: the handover takes well under a second.
+3. **Stale reads:** ⏸ Pause replication on a secondary, write a few records with `w: 1`, read from that node directly: the result is marked **STALE**.
+4. **Write concern:** time 50 writes with `w: 1` vs `w: "majority"`. With a paused secondary, `w: 3` times out while `w: "majority"` still succeeds.
+5. **Losing the majority (CAP):** stop two nodes. The last one cannot win an election, so the cluster refuses all writes (MongoDB is CP).
 
 ## The sample data
 
@@ -78,7 +89,8 @@ Load just the sample data (without starting the page): `npm run seed` with `MONG
 
 - **`npm install` is slow or fails while downloading MongoDB**: it needs internet access the first time. Try again on a better connection, or use `MONGODB_URI` with your own MongoDB.
 - **Port 3000 is already in use**: run `PORT=3001 npm start` (PowerShell: `$env:PORT=3001; npm start`).
-- **Something looks broken after experimenting**: click **↺ Reset data**.
+- **Something looks broken after experimenting**: click **↺ Reset data**. For the replica set tab use **■ Stop replica set** and start it again.
+- **The replica set tab is slow on an old laptop**: it runs 3 extra MongoDB processes. Stop it with **■ Stop replica set** when you are done; `Ctrl + C` also stops everything.
 
 ## Project structure
 
@@ -89,6 +101,8 @@ src/seed.js          Builds the class dataset (embedded + referenced versions)
 src/shell.js         Mini mongosh: parses commands, runs them, formats results
 src/bsonInspect.js   Labels every byte of a BSON document
 src/routes.js        REST API used by the page
+src/replset.js       Starts and controls the 3-node replica set (tab 6)
+src/rsRoutes.js      REST API for the replica set tab
 public/              The web page (plain HTML, CSS, JavaScript; no build step)
 data/students.json   Class list (roll number + name)
 ```

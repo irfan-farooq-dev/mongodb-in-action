@@ -4,6 +4,7 @@ import * as crud from './tabs/crud.js';
 import * as embed from './tabs/embed.js';
 import * as aggregate from './tabs/aggregate.js';
 import * as indexes from './tabs/indexes.js';
+import * as replica from './tabs/replica.js';
 
 // Each tab maps to a section of the lecture notes.
 const TABS = [
@@ -12,6 +13,7 @@ const TABS = [
   { id: 'embed', label: 'Embedding vs Referencing', mod: embed },
   { id: 'aggregate', label: 'Aggregation Pipeline', mod: aggregate },
   { id: 'indexes', label: 'Indexes & explain()', mod: indexes },
+  { id: 'replica', label: 'Replica Set & Failover', mod: replica },
 ];
 
 const nav = document.getElementById('tabs');

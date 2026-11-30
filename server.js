@@ -6,6 +6,8 @@ const express = require('express');
 const db = require('./src/db');
 const { seed } = require('./src/seed');
 const routes = require('./src/routes');
+const rsRoutes = require('./src/rsRoutes');
+const replset = require('./src/replset');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
@@ -18,6 +20,7 @@ async function main() {
 
   const app = express();
   app.use(express.json({ limit: '1mb' }));
+  app.use('/api/rs', rsRoutes);
   app.use('/api', routes);
   app.use(express.static(path.join(__dirname, 'public')));
 
@@ -28,6 +31,7 @@ async function main() {
 }
 
 async function shutdown() {
+  await replset.stopAll().catch(() => {});
   await db.close().catch(() => {});
   process.exit(0);
 }
