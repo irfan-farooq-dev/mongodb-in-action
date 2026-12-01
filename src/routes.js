@@ -344,7 +344,7 @@ router.post('/indexes/generate', h(async (req, res) => {
       batch.push({
         roll_no: `BIG${String(i + 1).padStart(6, '0')}`,
         name: n.name,
-        cgpa: Math.round((2 + rnd() * 2) * 100) / 100,
+        cgpa: Math.round((3 + rnd() * 0.99) * 100) / 100,
         city: cities[Math.floor(rnd() * cities.length)],
         active: rnd() > 0.1,
         semester: 1 + Math.floor(rnd() * 8),

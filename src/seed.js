@@ -64,7 +64,7 @@ function buildData() {
   const students = roster.map((s, i) => {
     const city = pickWeighted(r, CITY_WEIGHTS);
     const areas = CITIES[city];
-    const cgpa = round(2.3 + r() * 1.7);
+    const cgpa = round(3 + r() * 0.99); // 3.00 to 3.99 (made up)
     // Everyone is in Cloud Computing, plus 2 to 4 other courses
     const others = courses.slice(1).filter(() => r() < 0.6).slice(0, 4);
     while (others.length < 2) {
@@ -74,7 +74,7 @@ function buildData() {
     const myCourses = [courses[0], ...others].map((c) => ({
       code: c.code,
       title: c.title,
-      mid_marks: Math.min(35, Math.round(12 + r() * 21 + (cgpa - 2.3) * 2)),
+      mid_marks: Math.min(35, Math.round(12 + r() * 21 + (cgpa - 3) * 3)),
     }));
     const doc = {
       _id: stableId(enrolledTs + i * 60, 100 + i),

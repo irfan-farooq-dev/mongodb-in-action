@@ -43,12 +43,12 @@ INSERT INTO enrollments (student_id, course_code, mid_marks) VALUES (LAST_INSERT
     explain: 'Inserts several documents in one round trip. Each gets its own ObjectId.',
     code: `db.students.insertMany([
   { roll_no: "BITF23M201", name: "Guest Student A", city: "Kasur", cgpa: 3.1, active: true },
-  { roll_no: "BITF23M202", name: "Guest Student B", city: "Multan", cgpa: 2.9, active: true },
+  { roll_no: "BITF23M202", name: "Guest Student B", city: "Multan", cgpa: 3.2, active: true },
   { roll_no: "BITF23M203", name: "Guest Student C", city: "Lahore", cgpa: 3.8, active: false }
 ])`,
     sql: `INSERT INTO students (roll_no, name, city, cgpa, active) VALUES
   ('BITF23M201', 'Guest Student A', 'Kasur', 3.1, TRUE),
-  ('BITF23M202', 'Guest Student B', 'Multan', 2.9, TRUE),
+  ('BITF23M202', 'Guest Student B', 'Multan', 3.2, TRUE),
   ('BITF23M203', 'Guest Student C', 'Lahore', 3.8, FALSE);`,
   },
   {
@@ -80,11 +80,11 @@ WHERE city = 'Lahore' AND cgpa >= 3.5;`,
     group: 'Read', title: '$or, $in, $lt operators', op: 'find({ $or: [...] })',
     explain: 'Query operators: <code>$eq $ne $gt $gte $lt $lte $in $nin</code> and logical <code>$and $or $not $nor</code>.',
     code: `db.students.find(
-  { $or: [ { cgpa: { $lt: 2.6 } }, { city: { $in: ["Kasur", "Multan"] } } ] },
+  { $or: [ { cgpa: { $lt: 3.2 } }, { city: { $in: ["Kasur", "Multan"] } } ] },
   { roll_no: 1, name: 1, city: 1, cgpa: 1 }
 )`,
     sql: `SELECT _id, roll_no, name, city, cgpa FROM students
-WHERE cgpa < 2.6 OR city IN ('Kasur', 'Multan');`,
+WHERE cgpa < 3.2 OR city IN ('Kasur', 'Multan');`,
   },
   {
     group: 'Read', title: 'Nested field (dot notation)', op: '"address.area"',

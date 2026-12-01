@@ -161,7 +161,7 @@ function newAdmission() {
     roll_no: `BITF26M${String(sim.admission).padStart(3, '0')}`,
     name: `${s.name.split(' ')[0]} (new)`,
     city: CITIES[sim.admission % CITIES.length],
-    cgpa: Math.round((2.5 + ((sim.admission * 37) % 150) / 100) * 100) / 100,
+    cgpa: Math.round((3 + ((sim.admission * 37) % 100) / 100) * 100) / 100,
     enrolled_at: new Date(sim.clock),
   };
 }
@@ -171,7 +171,7 @@ function classDocs() {
     roll_no: s.roll_no,
     name: s.name,
     city: CITIES[(i * 5) % CITIES.length],
-    cgpa: Math.round((2.3 + ((i * 53) % 170) / 100) * 100) / 100,
+    cgpa: Math.round((3 + ((i * 53) % 100) / 100) * 100) / 100,
     enrolled_at: new Date(Date.UTC(2023, 9, 2, 9, 0, 0) + i * 60000),
   }));
 }
@@ -198,7 +198,7 @@ async function insert({ kind = 'new', n = 10 } = {}) {
   }
   for (let i = 0; i < groups.length; i++) if (groups[i].length) await shardColl(i).insertMany(groups[i]);
 
-  const label = kind === 'class' ? `Loaded the 37 class students` : `Inserted ${docs.length} new admissions (${docs[0].roll_no} … ${docs[docs.length - 1].roll_no})`;
+  const label = kind === 'class' ? `Loaded the ${docs.length} class students` : `Inserted ${docs.length} new admissions (${docs[0].roll_no} … ${docs[docs.length - 1].roll_no})`;
   const busiest = Math.max(...perShard);
   const hot = docs.length >= 5 && busiest / docs.length >= 0.7;
   log(`${label} → ${perShard.map((c, i) => `${shardName(i)}: ${c}`).join(', ')}${hot ? `  🔥 hotspot: ${Math.round((busiest / docs.length) * 100)}% hit one shard` : ''}`, hot ? 'bad' : 'info');

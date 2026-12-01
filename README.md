@@ -25,6 +25,7 @@ Open **http://localhost:3000**. Stop with `Ctrl + C`.
 
 - `npm install` downloads a real MongoDB server binary (~75 MB) the first time, so it needs internet once.
 - `npm start` runs MongoDB **in memory** and loads the class data. All changes are lost when you stop it, and **↺ Reset data** restores the original data at any time.
+- Use **◐ System / ☀ Light / ☾ Dark** in the header to pick a theme (remembered in your browser).
 
 <details>
 <summary><b>First time? Installing Node.js and Git</b></summary>
@@ -83,7 +84,7 @@ An unbounded array of sensor readings grows until MongoDB **refuses the write** 
 
 ### 4 · Aggregation pipeline
 
-Documents flow through the stages like an assembly line. `$unwind` turns 37 students into 149 course enrolments:
+Documents flow through the stages like an assembly line. `$unwind` turns 32 students into 129 course enrolments:
 
 ![Aggregation pipeline](docs/screenshots/07-aggregation-pipeline.png)
 
@@ -141,14 +142,14 @@ Database `university`:
 
 | Collection | Contents |
 |---|---|
-| `students` | 37 students from the class list, with **embedded** `address` and `courses[]` |
+| `students` | 32 students from the class list, with **embedded** `address` and `courses[]` |
 | `students_ref`, `enrollments`, `courses` | The same data **normalized** with references (tab 3) |
 | `students_big` | Created by the Indexes tab (50k–200k generated students) |
 | `devices`, `sensor_logs` | Created by the 16 MB demo |
 
 The replica set (tab 6) has its own `university.attendance` collection, and the sharding tab (tab 7) uses the databases `sim_shard_0` … `sim_shard_3`.
 
-Names and roll numbers come from the class attendance sheet. CGPA, cities, marks and fees are **made up**, generated with a fixed seed so everyone sees the same values. Four add/drop roll numbers (`BSEF22M001`–`004`) are placeholders.
+Names and roll numbers come from the class attendance sheet. CGPA (always between 3.00 and 3.99), cities, marks and fees are **made up**, generated with a fixed seed so everyone sees the same values. They are not real student records.
 
 ## The query console
 

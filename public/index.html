@@ -7,6 +7,10 @@
   <meta name="description" content="Interactive MongoDB playground for Cloud Computing Lecture 23">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2300a35c' d='M16.6 2c-.3 1.6-1 2.4-2 3.4C11.5 8.5 9 12 9 17c0 5 3 8.5 6.4 10.2.3.1.5.3.6 1.8h1c.1-1.5.3-1.7.6-1.8C21 25.5 23 22 23 17c0-5-2.5-8.5-5.6-11.6-.4-.4-.7-1.9-.8-3.4z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved theme before the page paints (no flash of the wrong theme)
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
   <header class="top">
@@ -17,6 +21,11 @@
       </div>
       <div class="spacer"></div>
       <span id="status" class="status-pill"><span class="dot"></span><span class="txt">Connecting…</span></span>
+      <div class="theme-switch" id="themeSwitch" role="radiogroup" aria-label="Theme">
+        <button role="radio" data-theme="system" title="Follow the system setting">◐ <span class="lbl">System</span></button>
+        <button role="radio" data-theme="light" title="Light theme">☀ <span class="lbl">Light</span></button>
+        <button role="radio" data-theme="dark" title="Dark theme">☾ <span class="lbl">Dark</span></button>
+      </div>
       <button id="resetBtn" class="btn sm" title="Drop every collection and load the original class data again">↺ Reset data</button>
     </div>
     <nav class="tabs" id="tabs" aria-label="Topics"></nav>

@@ -20,7 +20,7 @@ Work through the tabs of the playground in order. For each task, write down the 
 ## Part B: CRUD (tab 2)
 
 7. Run **Filter + projection (Listing 2)**. How many students from Lahore have a CGPA ≥ 3.5?
-8. Modify that query to return students from **Faisalabad** with CGPA **< 3.0**, sorted by CGPA (highest first). Write your command.
+8. Modify that query to return students from **Faisalabad** with CGPA **< 3.5**, sorted by CGPA (highest first). Write your command.
 9. Using `countDocuments`, how many students are **inactive**?
 10. Using `distinct`, list the cities. How many distinct cities are there?
 11. Find all students taking **Operating Systems (CS-301)**, showing only `name` and the matching course. How many are there?

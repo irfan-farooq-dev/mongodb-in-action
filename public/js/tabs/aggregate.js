@@ -50,7 +50,7 @@ const PIPELINES = [
     title: 'Letter grade with $switch', collection: 'students',
     explain: '<code>$project</code> / <code>$addFields</code> can compute new fields. Here we derive a grade from CGPA.',
     stages: [
-      '{ $project: {\n    _id: 0, name: 1, cgpa: 1,\n    grade: { $switch: {\n      branches: [\n        { case: { $gte: ["$cgpa", 3.7] }, then: "A" },\n        { case: { $gte: ["$cgpa", 3.0] }, then: "B" },\n        { case: { $gte: ["$cgpa", 2.5] }, then: "C" }\n      ],\n      default: "D"\n    } }\n} }',
+      '{ $project: {\n    _id: 0, name: 1, cgpa: 1,\n    grade: { $switch: {\n      branches: [\n        { case: { $gte: ["$cgpa", 3.67] }, then: "A" },\n        { case: { $gte: ["$cgpa", 3.33] }, then: "A-" }\n      ],\n      default: "B+"\n    } }\n} }',
       '{ $group: { _id: "$grade", count: { $sum: 1 }, names: { $push: "$name" } } }',
       '{ $sort: { _id: 1 } }',
     ],
@@ -59,7 +59,7 @@ const PIPELINES = [
     title: 'CGPA histogram with $bucket', collection: 'students',
     explain: '<code>$bucket</code> groups numbers into ranges. Good for charts.',
     stages: [
-      '{ $bucket: {\n    groupBy: "$cgpa",\n    boundaries: [2.0, 2.5, 3.0, 3.5, 4.01],\n    default: "other",\n    output: { count: { $sum: 1 } }\n} }',
+      '{ $bucket: {\n    groupBy: "$cgpa",\n    boundaries: [3.0, 3.25, 3.5, 3.75, 4.0],\n    default: "other",\n    output: { count: { $sum: 1 } }\n} }',
     ],
   },
   {
@@ -86,7 +86,7 @@ const TEMPLATES = {
   $unwind: '{ $unwind: "$courses" }',
   $lookup: '{ $lookup: { from: "enrollments", localField: "_id", foreignField: "student_id", as: "enrollments" } }',
   $count: '{ $count: "total" }',
-  $bucket: '{ $bucket: { groupBy: "$cgpa", boundaries: [2, 3, 4.01], output: { n: { $sum: 1 } } } }',
+  $bucket: '{ $bucket: { groupBy: "$cgpa", boundaries: [3, 3.5, 4], output: { n: { $sum: 1 } } } }',
 };
 
 let root;

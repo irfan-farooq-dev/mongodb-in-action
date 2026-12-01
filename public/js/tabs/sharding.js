@@ -54,7 +54,7 @@ function setupCard() {
       </select></label>
       <label class="row small">Shards <select class="shards"><option>2</option><option selected>3</option><option>4</option></select></label>
       <label class="row small" title="Real MongoDB splits at 128 MB; we split at a few documents so you can see it">Max docs per chunk <select class="chunk"><option>4</option><option selected>6</option><option>10</option></select></label>
-      <button class="btn primary go">⚙ Shard & load 37 students</button>
+      <button class="btn primary go">⚙ Shard & load the class</button>
     </div>
     <div class="key-hint" style="margin-top:10px"></div>
     <pre class="code cmd" style="margin-top:10px"></pre>
@@ -163,7 +163,7 @@ function updateCluster() {
   const batch = c.querySelector('.batch');
   if (!lb) { batch.innerHTML = ''; return; }
   const maxB = Math.max(...lb.perShard, 1);
-  batch.innerHTML = `<div class="small muted" style="margin-bottom:6px"><b>Where did the last batch go?</b> ${lb.kind === 'class' ? '37 class students' : `${lb.total} new admissions ${esc(lb.first)} … ${esc(lb.last)}`}</div>
+  batch.innerHTML = `<div class="small muted" style="margin-bottom:6px"><b>Where did the last batch go?</b> ${lb.kind === 'class' ? `${lb.total} class students` : `${lb.total} new admissions ${esc(lb.first)} … ${esc(lb.last)}`}</div>
     <div class="ex-bars" style="grid-template-columns: 80px 1fr 60px">${lb.perShard.map((n, i) => `<span class="mono small">shard-${i}</span><div class="bar"><div class="sbar s${i}" style="width:${(n / maxB) * 100}%"></div></div><span class="num">${n}</span>`).join('')}</div>
     ${lb.hot ? `<div class="callout danger" style="margin-top:10px">🔥 <b>Write hotspot:</b> ${Math.round((Math.max(...lb.perShard) / lb.total) * 100)}% of the inserts went to one shard while the others sat idle. ${st.config.hashed ? '' : st.config.field === 'city' ? 'Most new students share a few cities.' : 'Every new key value is larger than all existing ones, so it always falls into the last chunk (…, MaxKey). The balancer can move <i>old</i> chunks away, but it cannot spread <i>new</i> writes.'}</div>` : lb.total >= 5 ? '<div class="callout" style="margin-top:10px">✓ Writes were spread across the shards: every shard does part of the work, so write throughput scales with the number of shards.</div>' : ''}`;
 }

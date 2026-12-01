@@ -36,7 +36,8 @@ function activate(id) {
   for (const p of Object.values(panels)) p.classList.remove('active');
   if (!panels[tab.id]) {
     const p = document.createElement('section');
-    p.className = 'tab-panel';
+    // Visible before init, so elements can measure themselves (e.g. editor height)
+    p.className = 'tab-panel active';
     main.append(p);
     panels[tab.id] = p;
     tab.mod.init(p);
@@ -53,8 +54,8 @@ async function refreshStatus() {
   try {
     const s = await api('status');
     statusEl.className = 'status-pill ok';
-    statusEl.querySelector('.txt').textContent = `MongoDB ${s.version} · ${s.mode === 'memory' ? 'in-memory server' : 'your server'} · db: ${s.dbName}`;
-    statusEl.title = s.uri || '';
+    statusEl.querySelector('.txt').textContent = `MongoDB ${s.version} · ${s.mode === 'memory' ? 'in-memory' : 'your server'}`;
+    statusEl.title = `database "${s.dbName}" · ${s.uri || ''}`;
   } catch (err) {
     statusEl.className = 'status-pill err';
     statusEl.querySelector('.txt').textContent = 'Server not reachable. Is "npm start" running?';
@@ -66,10 +67,27 @@ document.getElementById('resetBtn').addEventListener('click', async (e) => {
   await busy(e.currentTarget, async () => {
     try {
       await api('reset', {});
-      toast('Data reset to the original 37 students');
+      toast('Data reset to the original class data');
       dataChanged({ source: 'reset' });
     } catch (err) { toast(err.message, 'err'); }
   });
+});
+
+// ----- theme: system / light / dark (remembered in this browser) -----
+const themeSwitch = document.getElementById('themeSwitch');
+function applyTheme(t) {
+  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  else delete document.documentElement.dataset.theme;
+  themeSwitch.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.theme === (t || 'system'))));
+}
+let savedTheme = 'system';
+try { savedTheme = localStorage.getItem('theme') || 'system'; } catch { /* storage blocked */ }
+applyTheme(savedTheme);
+themeSwitch.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  applyTheme(b.dataset.theme);
+  try { localStorage.setItem('theme', b.dataset.theme); } catch { /* storage blocked */ }
 });
 
 document.getElementById('drawerClose').addEventListener('click', closeDrawer);
