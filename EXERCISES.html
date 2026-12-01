@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: MongoDB in Action – Lecture 23</title>
+<style>
+  :root { --bg:#ffffff; --text:#1c2520; --muted:#5f6b64; --border:#dfe3dc; --accent:#00684a; --soft:#e3f4ea; --code:#f3f5f2; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1712; --text:#e4ece7; --muted:#9db0a5; --border:#26352d; --accent:#00ed64; --soft:#10301f; --code:#18241e; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 6px; color: var(--accent); }
+  h2 { font-size: 19px; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--soft); }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+  blockquote { margin: 14px 0; padding: 10px 14px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+  blockquote p { margin: 0; }
+  ol > li { margin: 8px 0; }
+  code { font-family: ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size: 13px; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; margin: 10px 0; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  th { background: var(--code); }
+  strong { color: inherit; }
+  @media print {
+    body { font-size: 11.5pt; background: #fff; color: #000; }
+    main { max-width: none; padding: 0; }
+    h2 { break-after: avoid; }
+    li, pre, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Lab: MongoDB in Action</h1>
+<p><strong>Cloud Computing · Lecture 23 · MongoDB &amp; Distributed Document Databases</strong></p>
+<p>Work through the tabs of the playground in order. For each task, write down the <strong>command you ran</strong> and the <strong>answer</strong>. Short answers (1–3 sentences) are enough for the &quot;Explain&quot; questions.</p>
+<blockquote>
+<p><strong>Before you start:</strong> run <code>npm start</code>, open <a href="http://localhost:3000">http://localhost:3000</a> and press <strong>↺ Reset data</strong> so your numbers match everyone else&#39;s. If you break something, reset again. Nothing you do here affects anyone else.</p>
+</blockquote>
+<hr>
+<h2>Part A: The document model (tab 1)</h2>
+<ol>
+<li>Select <strong>your own roll number</strong> in the student list. How many SQL tables and JOINs would be needed to read your profile? How many MongoDB queries?</li>
+<li>How many bytes is your document as <strong>JSON text</strong>, and how many as <strong>BSON</strong>? Which is bigger, and why does MongoDB still prefer BSON?</li>
+<li>In the BSON byte viewer, click the field <code>cgpa</code>. What is its BSON type, and how many bytes does the <strong>value</strong> use?</li>
+<li>Compare the <em>Plain JSON</em> and <em>Extended JSON</em> panels. What happened to <code>_id</code>, <code>enrolled_on</code> and <code>fee.amount</code> in plain JSON?</li>
+<li>Read your document&#39;s <code>_id</code> in the ObjectId card. On what date and time was it &quot;created&quot;? Then press <strong>Generate a new ObjectId</strong> twice. Which part changes, and which stays the same?</li>
+<li><strong>Explain:</strong> why can MongoDB generate unique ids on many servers at the same time without asking a central server?</li>
+</ol>
+<h2>Part B: CRUD (tab 2)</h2>
+<ol start="7">
+<li>Run <strong>Filter + projection (Listing 2)</strong>. How many students from Lahore have a CGPA ≥ 3.5?</li>
+<li>Modify that query to return students from <strong>Faisalabad</strong> with CGPA <strong>&lt; 3.0</strong>, sorted by CGPA (highest first). Write your command.</li>
+<li>Using <code>countDocuments</code>, how many students are <strong>inactive</strong>?</li>
+<li>Using <code>distinct</code>, list the cities. How many distinct cities are there?</li>
+<li>Find all students taking <strong>Operating Systems (CS-301)</strong>, showing only <code>name</code> and the matching course. How many are there?</li>
+<li>Find students who scored <strong>≥ 30 in Cloud Computing (EI-339)</strong> using <code>$elemMatch</code>. How many? Now run the same idea <strong>without</strong> <code>$elemMatch</code> (see the tip on the page). How many results now, and why are some of them wrong?</li>
+<li>Insert <strong>yourself</strong> as a new student with at least: <code>roll_no</code> (use <code>BITF23M9xx</code>), <code>name</code>, <code>city</code>, <code>cgpa</code>, <code>active</code>, and an embedded <code>courses</code> array with 2 courses. Show the green row in the collection.</li>
+<li>Try to insert yourself again with the same <code>roll_no</code>. Copy the error code and explain it.</li>
+<li>Give yourself +3 marks in your first course with <code>$inc</code>. Then add a third course with <code>$push</code>.</li>
+<li>Run <strong>updateMany: Dean&#39;s list</strong>. How many documents were modified? Why did MongoDB not need <code>ALTER TABLE</code> to add the <code>deans_list</code> field?</li>
+<li>Run the <strong>Upsert</strong> preset twice. What is different between the first and the second result?</li>
+<li>Delete your own document. Then delete all inactive students. How many were deleted?</li>
+<li><strong>Explain:</strong> in the collection table some cells show <strong>—</strong>. What does that mean, and how is it different from <code>NULL</code> in SQL?</li>
+</ol>
+<h2>Part C: Embedding vs referencing (tab 3)</h2>
+<ol start="20">
+<li><p>Press <strong>Compare</strong> for your roll number. Fill in the table:</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Round trips</th>
+<th>Average time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A · Embedded</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B · Referenced (app joins)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C · Referenced + <code>$lookup</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</li>
+<li><p>Rename course <strong>EI-339</strong>. How many documents were modified in the embedded design and in the referenced design? What is the trade-off?</p>
+</li>
+<li><p>In the 16 MB demo, keep pressing <strong>+7 days</strong>. After how many days does MongoDB refuse the write? Copy the error message.</p>
+</li>
+<li><p>Press <strong>🔧 Fix</strong> and add 14 more days. Why does it never fail now? What is this pattern called?</p>
+</li>
+<li><p><strong>Explain:</strong> give one real example (not from the page) where you would <strong>embed</strong>, and one where you would <strong>reference</strong>. Justify each with the 16 MB rule or the access pattern.</p>
+</li>
+</ol>
+<h2>Part D: Aggregation pipeline (tab 4)</h2>
+<ol start="25">
+<li>Run <strong>Average CGPA by city (Listing 2)</strong>. Which city has the highest average CGPA among active students?</li>
+<li>Run <strong>Top 5 in Cloud Computing</strong>. Why does the document count go <strong>up</strong> after <code>$unwind</code>? Which number does it go up to?</li>
+<li>Switch off the <code>$match</code> stage in &quot;Top 5 in Cloud Computing&quot; and run it again. What changes in the result and why?</li>
+<li>Build your own pipeline: <strong>the average <code>mid_marks</code> per student</strong> (across all their courses), top 5 students, showing <code>name</code> and the average rounded to 1 decimal. Write all your stages.</li>
+<li>Run <strong>Unpaid fees by city</strong>. What is the total outstanding amount for Lahore? Why is the <code>fee.amount</code> field stored as <code>Decimal128</code> and not as a normal number?</li>
+</ol>
+<h2>Part E: Indexes &amp; explain() (tab 5)</h2>
+<ol start="30">
+<li>Generate 100,000 students. Run step 1. Record <strong>documents examined</strong>, <strong>documents returned</strong> and the plan stage.</li>
+<li>Create the <code>roll_no</code> index (step 3) and run the same query again (step 5). Record the same three values. By what factor did the work go down?</li>
+<li>Run step 6 <strong>before</strong> creating the compound index. MongoDB uses an index, but the page warns &quot;Index used, but poorly&quot;. What is the index used for, and how many documents were examined?</li>
+<li>Create the compound index <code>{ city: 1, semester: 1, cgpa: -1 }</code> and re-run. Then run step 7. What does <code>PROJECTION_COVERED</code> mean, and how many documents were examined?</li>
+<li><strong>Explain:</strong> indexes make reads faster. What do they cost?</li>
+</ol>
+<h2>Part F: Replica sets (tab 6)</h2>
+<ol start="35">
+<li>Start the replica set. Which node became PRIMARY? What is the election term?</li>
+<li>Crash the PRIMARY. How many seconds passed until a new PRIMARY was elected (see the event timeline)? Which lecture numbers (heartbeat interval, election timeout) explain this time?</li>
+<li>Start the crashed node again. What role does it come back with? Does it have the writes it missed?</li>
+<li>Use <strong>Step down primary</strong> instead. How long did the election take this time, and why is it so much faster?</li>
+<li>Run <strong>Mark 50</strong> with <code>w: 1</code> and then with <code>w: &quot;majority&quot;</code>. Record the time per write for each. Why is majority slower?</li>
+<li>Pause replication on one secondary. Mark 3 attendances with <code>w: 1</code>, then read <strong>directly from the paused node</strong>. What does the page show? Now read with <code>primary</code>. What is the term for this behaviour?</li>
+<li>With the secondary still paused, try <code>w: 3</code>. What happens? Then try <code>w: &quot;majority&quot;</code>. Why does one succeed and the other fail?</li>
+<li>Shut down <strong>two</strong> nodes. What role does the last node have? Can you write? Can you read (which read preference works)?</li>
+<li><strong>Explain:</strong> using your observations from 42, is MongoDB a <strong>CP</strong> or an <strong>AP</strong> system? Why does a replica set use an <strong>odd</strong> number of nodes?</li>
+</ol>
+<h2>Part G: Sharding (tab 7)</h2>
+<ol start="44">
+<li>Shard on <code>{ roll_no: 1 }</code> with 3 shards and add 10 new admissions three times. Where did each batch go? What is this problem called?</li>
+<li>Repeat with <code>{ roll_no: &quot;hashed&quot; }</code>. Record the write distribution of the last batch.</li>
+<li>With the <strong>ranged</strong> key, the balancer evens out the number of documents per shard. Why does that <strong>not</strong> fix the problem from question 44?</li>
+<li>With <code>{ roll_no: &quot;hashed&quot; }</code>, route these queries and record how many shards each one contacted: (a) Find one student by roll_no, (b) Range of roll numbers, (c) All students from Lahore. Repeat with <code>{ roll_no: 1 }</code>. Explain the differences.</li>
+<li>Shard on <code>{ city: 1 }</code> and add 50 admissions. What is a <strong>jumbo chunk</strong>, and why can the balancer not fix it?</li>
+<li>Turn the balancer off, use <code>{ enrolled_at: 1 }</code>, and add 50 admissions. Then run the balancer. How many migrations happened?</li>
+<li><strong>Explain:</strong> you are designing the <code>orders</code> collection for an online store with 100,000 orders per second. Which shard key would you choose and why? Mention hotspots and query targeting.</li>
+</ol>
+<hr>
+<h3>Bonus</h3>
+<ul>
+<li>Find something in the playground that surprised you, write the command, and explain what you learned.</li>
+<li>Try one of the playground commands in real <code>mongosh</code> (see <em>Using your own MongoDB</em> in the README) and compare the output.</li>
+</ul>
+
+</main>
+</body>
+</html>
