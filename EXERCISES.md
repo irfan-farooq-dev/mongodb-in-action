@@ -10,7 +10,7 @@ Work through the tabs of the playground in order. **Every question needs a typed
 2. **Typed answers:** type them under each question. When a question asks for a command, paste the command as text, not as a picture. For "Explain" questions, write 2–4 sentences in your own words.
 3. **Screenshots (📷):** paste one screenshot below the typed answer. Crop it to the part of the page named in the table below. Use your computer's screenshot tool (Windows: `Win + Shift + S`; Mac: `Cmd + Shift + 4`); photos of the screen taken with a phone are not accepted.
 4. Save the file as **PDF**, named `RollNo_Name_Lab23.pdf` (for example `BITF23M014_Nabiha_Lab23.pdf`).
-5. Upload the PDF through the **Google Form** link shared by your instructor. One submission per student.
+5. Upload the PDF through the **Google Form: [https://forms.gle/tKUf5aLS7PzBPdNz7](https://forms.gle/tKUf5aLS7PzBPdNz7)** (sign in with your Google account). One submission per student.
 
 | Q | What the screenshot must show |
 |---|---|

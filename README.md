@@ -134,7 +134,7 @@ mongos sends a query with the shard key to one shard (**targeted**), and a query
 
 [**EXERCISES.md**](EXERCISES.md) has 50 questions in 7 parts, one per tab: hands-on tasks ("insert yourself as a student", "crash the primary and time the election") and short explanation questions (embedding vs referencing, CP vs AP, choosing a shard key). Press **↺ Reset data** before you start so your numbers match.
 
-**Submitting:** type your answers in the Word template [docs/Lab-23-Answer-Template.docx](docs/Lab-23-Answer-Template.docx), add the 10 screenshots marked 📷, save it as PDF and upload it through the Google Form your instructor shares.
+**Submitting:** type your answers in the Word template [docs/Lab-23-Answer-Template.docx](docs/Lab-23-Answer-Template.docx), add the 10 screenshots marked 📷, save it as PDF and upload it through the [Google Form](https://forms.gle/tKUf5aLS7PzBPdNz7).
 
 ---
 
