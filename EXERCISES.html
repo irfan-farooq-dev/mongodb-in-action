@@ -35,14 +35,73 @@
 <main>
 <h1>Lab: MongoDB in Action</h1>
 <p><strong>Cloud Computing · Lecture 23 · MongoDB &amp; Distributed Document Databases</strong></p>
-<p>Work through the tabs of the playground in order. For each task, write down the <strong>command you ran</strong> and the <strong>answer</strong>. Short answers (1–3 sentences) are enough for the &quot;Explain&quot; questions.</p>
+<p>Work through the tabs of the playground in order. <strong>Every question needs a typed answer.</strong> Questions marked <strong>📷</strong> also need <strong>one screenshot</strong> as proof that you ran it yourself (10 screenshots in total).</p>
+<h2>How to answer and submit</h2>
+<ol>
+<li>Download the answer template <strong><a href="docs/Lab-23-Answer-Template.docx">Lab-23-Answer-Template.docx</a></strong> (on GitHub, open it and click the download button) and fill in your name and roll number.</li>
+<li><strong>Typed answers:</strong> type them under each question. When a question asks for a command, paste the command as text, not as a picture. For &quot;Explain&quot; questions, write 2–4 sentences in your own words.</li>
+<li><strong>Screenshots (📷):</strong> paste one screenshot below the typed answer. Crop it to the part of the page named in the table below. Use your computer&#39;s screenshot tool (Windows: <code>Win + Shift + S</code>; Mac: <code>Cmd + Shift + 4</code>); photos of the screen taken with a phone are not accepted.</li>
+<li>Save the file as <strong>PDF</strong>, named <code>RollNo_Name_Lab23.pdf</code> (for example <code>BITF23M014_Nabiha_Lab23.pdf</code>).</li>
+<li>Upload the PDF through the <strong>Google Form</strong> link shared by your instructor. One submission per student.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Q</th>
+<th>What the screenshot must show</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Tab 1 with <strong>your own roll number</strong> selected (the SQL tables vs MongoDB document card)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>The collection table with <strong>your inserted row</strong> highlighted in green</td>
+</tr>
+<tr>
+<td>22</td>
+<td>The 16 MB card with the red &quot;MongoDB refused the write&quot; message</td>
+</tr>
+<tr>
+<td>28</td>
+<td><strong>Your own</strong> pipeline: the stage flow with document counts and the final output</td>
+</tr>
+<tr>
+<td>31</td>
+<td>The Explain view after creating the index (IXSCAN, documents examined = 1)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>The event timeline with the line &quot;… is the new PRIMARY … s after the old primary was lost&quot;</td>
+</tr>
+<tr>
+<td>40</td>
+<td>The read panel showing the red <strong>STALE</strong> badge</td>
+</tr>
+<tr>
+<td>42</td>
+<td>The cluster card with the &quot;No majority&quot; banner</td>
+</tr>
+<tr>
+<td>44</td>
+<td>&quot;Where did the last batch go?&quot; with the 🔥 write hotspot message</td>
+</tr>
+<tr>
+<td>48</td>
+<td>The shard cards with <strong>JUMBO</strong> chunks</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Your answers to questions 1, 2, 5, 13–15, 18 and 20 depend on your own roll number and your own inserted document, so they will differ from your classmates&#39;. Identical submissions will be treated as copied.</p>
+</blockquote>
 <blockquote>
 <p><strong>Before you start:</strong> run <code>npm start</code>, open <a href="http://localhost:3000">http://localhost:3000</a> and press <strong>↺ Reset data</strong> so your numbers match everyone else&#39;s. If you break something, reset again. Nothing you do here affects anyone else.</p>
 </blockquote>
 <hr>
 <h2>Part A: The document model (tab 1)</h2>
 <ol>
-<li>Select <strong>your own roll number</strong> in the student list. How many SQL tables and JOINs would be needed to read your profile? How many MongoDB queries?</li>
+<li>Select <strong>your own roll number</strong> in the student list. How many SQL tables and JOINs would be needed to read your profile? How many MongoDB queries? <strong>📷</strong></li>
 <li>How many bytes is your document as <strong>JSON text</strong>, and how many as <strong>BSON</strong>? Which is bigger, and why does MongoDB still prefer BSON?</li>
 <li>In the BSON byte viewer, click the field <code>cgpa</code>. What is its BSON type, and how many bytes does the <strong>value</strong> use?</li>
 <li>Compare the <em>Plain JSON</em> and <em>Extended JSON</em> panels. What happened to <code>_id</code>, <code>enrolled_on</code> and <code>fee.amount</code> in plain JSON?</li>
@@ -57,7 +116,7 @@
 <li>Using <code>distinct</code>, list the cities. How many distinct cities are there?</li>
 <li>Find all students taking <strong>Operating Systems (CS-301)</strong>, showing only <code>name</code> and the matching course. How many are there?</li>
 <li>Find students who scored <strong>≥ 30 in Cloud Computing (EI-339)</strong> using <code>$elemMatch</code>. How many? Now run the same idea <strong>without</strong> <code>$elemMatch</code> (see the tip on the page). How many results now, and why are some of them wrong?</li>
-<li>Insert <strong>yourself</strong> as a new student with at least: <code>roll_no</code> (use <code>BITF23M9xx</code>), <code>name</code>, <code>city</code>, <code>cgpa</code>, <code>active</code>, and an embedded <code>courses</code> array with 2 courses. Show the green row in the collection.</li>
+<li>Insert <strong>yourself</strong> as a new student with at least: <code>roll_no</code> (use <code>BITF23M9xx</code>), <code>name</code>, <code>city</code>, <code>cgpa</code>, <code>active</code>, and an embedded <code>courses</code> array with 2 courses. Show the green row in the collection. <strong>📷</strong></li>
 <li>Try to insert yourself again with the same <code>roll_no</code>. Copy the error code and explain it.</li>
 <li>Give yourself +3 marks in your first course with <code>$inc</code>. Then add a third course with <code>$push</code>.</li>
 <li>Run <strong>updateMany: Dean&#39;s list</strong>. How many documents were modified? Why did MongoDB not need <code>ALTER TABLE</code> to add the <code>deans_list</code> field?</li>
@@ -95,7 +154,7 @@
 </li>
 <li><p>Rename course <strong>EI-339</strong>. How many documents were modified in the embedded design and in the referenced design? What is the trade-off?</p>
 </li>
-<li><p>In the 16 MB demo, keep pressing <strong>+7 days</strong>. After how many days does MongoDB refuse the write? Copy the error message.</p>
+<li><p>In the 16 MB demo, keep pressing <strong>+7 days</strong>. After how many days does MongoDB refuse the write? Copy the error message. <strong>📷</strong></p>
 </li>
 <li><p>Press <strong>🔧 Fix</strong> and add 14 more days. Why does it never fail now? What is this pattern called?</p>
 </li>
@@ -107,13 +166,13 @@
 <li>Run <strong>Average CGPA by city (Listing 2)</strong>. Which city has the highest average CGPA among active students?</li>
 <li>Run <strong>Top 5 in Cloud Computing</strong>. Why does the document count go <strong>up</strong> after <code>$unwind</code>? Which number does it go up to?</li>
 <li>Switch off the <code>$match</code> stage in &quot;Top 5 in Cloud Computing&quot; and run it again. What changes in the result and why?</li>
-<li>Build your own pipeline: <strong>the average <code>mid_marks</code> per student</strong> (across all their courses), top 5 students, showing <code>name</code> and the average rounded to 1 decimal. Write all your stages.</li>
+<li>Build your own pipeline: <strong>the average <code>mid_marks</code> per student</strong> (across all their courses), top 5 students, showing <code>name</code> and the average rounded to 1 decimal. Write all your stages. <strong>📷</strong></li>
 <li>Run <strong>Unpaid fees by city</strong>. What is the total outstanding amount for Lahore? Why is the <code>fee.amount</code> field stored as <code>Decimal128</code> and not as a normal number?</li>
 </ol>
 <h2>Part E: Indexes &amp; explain() (tab 5)</h2>
 <ol start="30">
 <li>Generate 100,000 students. Run step 1. Record <strong>documents examined</strong>, <strong>documents returned</strong> and the plan stage.</li>
-<li>Create the <code>roll_no</code> index (step 3) and run the same query again (step 5). Record the same three values. By what factor did the work go down?</li>
+<li>Create the <code>roll_no</code> index (step 3) and run the same query again (step 5). Record the same three values. By what factor did the work go down? <strong>📷</strong></li>
 <li>Run step 6 <strong>before</strong> creating the compound index. MongoDB uses an index, but the page warns &quot;Index used, but poorly&quot;. What is the index used for, and how many documents were examined?</li>
 <li>Create the compound index <code>{ city: 1, semester: 1, cgpa: -1 }</code> and re-run. Then run step 7. What does <code>PROJECTION_COVERED</code> mean, and how many documents were examined?</li>
 <li><strong>Explain:</strong> indexes make reads faster. What do they cost?</li>
@@ -121,22 +180,22 @@
 <h2>Part F: Replica sets (tab 6)</h2>
 <ol start="35">
 <li>Start the replica set. Which node became PRIMARY? What is the election term?</li>
-<li>Crash the PRIMARY. How many seconds passed until a new PRIMARY was elected (see the event timeline)? Which lecture numbers (heartbeat interval, election timeout) explain this time?</li>
+<li>Crash the PRIMARY. How many seconds passed until a new PRIMARY was elected (see the event timeline)? Which lecture numbers (heartbeat interval, election timeout) explain this time? <strong>📷</strong></li>
 <li>Start the crashed node again. What role does it come back with? Does it have the writes it missed?</li>
 <li>Use <strong>Step down primary</strong> instead. How long did the election take this time, and why is it so much faster?</li>
 <li>Run <strong>Mark 50</strong> with <code>w: 1</code> and then with <code>w: &quot;majority&quot;</code>. Record the time per write for each. Why is majority slower?</li>
-<li>Pause replication on one secondary. Mark 3 attendances with <code>w: 1</code>, then read <strong>directly from the paused node</strong>. What does the page show? Now read with <code>primary</code>. What is the term for this behaviour?</li>
+<li>Pause replication on one secondary. Mark 3 attendances with <code>w: 1</code>, then read <strong>directly from the paused node</strong>. What does the page show? Now read with <code>primary</code>. What is the term for this behaviour? <strong>📷</strong></li>
 <li>With the secondary still paused, try <code>w: 3</code>. What happens? Then try <code>w: &quot;majority&quot;</code>. Why does one succeed and the other fail?</li>
-<li>Shut down <strong>two</strong> nodes. What role does the last node have? Can you write? Can you read (which read preference works)?</li>
+<li>Shut down <strong>two</strong> nodes. What role does the last node have? Can you write? Can you read (which read preference works)? <strong>📷</strong></li>
 <li><strong>Explain:</strong> using your observations from 42, is MongoDB a <strong>CP</strong> or an <strong>AP</strong> system? Why does a replica set use an <strong>odd</strong> number of nodes?</li>
 </ol>
 <h2>Part G: Sharding (tab 7)</h2>
 <ol start="44">
-<li>Shard on <code>{ roll_no: 1 }</code> with 3 shards and add 10 new admissions three times. Where did each batch go? What is this problem called?</li>
+<li>Shard on <code>{ roll_no: 1 }</code> with 3 shards and add 10 new admissions three times. Where did each batch go? What is this problem called? <strong>📷</strong></li>
 <li>Repeat with <code>{ roll_no: &quot;hashed&quot; }</code>. Record the write distribution of the last batch.</li>
 <li>With the <strong>ranged</strong> key, the balancer evens out the number of documents per shard. Why does that <strong>not</strong> fix the problem from question 44?</li>
 <li>With <code>{ roll_no: &quot;hashed&quot; }</code>, route these queries and record how many shards each one contacted: (a) Find one student by roll_no, (b) Range of roll numbers, (c) All students from Lahore. Repeat with <code>{ roll_no: 1 }</code>. Explain the differences.</li>
-<li>Shard on <code>{ city: 1 }</code> and add 50 admissions. What is a <strong>jumbo chunk</strong>, and why can the balancer not fix it?</li>
+<li>Shard on <code>{ city: 1 }</code> and add 50 admissions. What is a <strong>jumbo chunk</strong>, and why can the balancer not fix it? <strong>📷</strong></li>
 <li>Turn the balancer off, use <code>{ enrolled_at: 1 }</code>, and add 50 admissions. Then run the balancer. How many migrations happened?</li>
 <li><strong>Explain:</strong> you are designing the <code>orders</code> collection for an online store with 100,000 orders per second. Which shard key would you choose and why? Mention hotspots and query targeting.</li>
 </ol>
